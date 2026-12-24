@@ -22,8 +22,8 @@ flowchart TD
         NBA_STATS["stats.nba.com & cdn.nba.com"]
         ESPN["ESPN Injuries / News / Depth Charts"]
         BOOK["Live Odds Feed (Football.com API)"]
-        TRANSPORT["SmartSession\ncurl_cffi TLS + AIMD Limiter + Circuit Breaker"]
-        CACHE[("SQLite ResponseCache\nzlib + WAL + data-aware TTLs")]
+        TRANSPORT["SmartSession<br/>curl_cffi TLS + AIMD Limiter + Circuit Breaker"]
+        CACHE[("SQLite ResponseCache<br/>zlib + WAL + data-aware TTLs")]
         PBP["pbpstats & Optical Tracking Fallback"]
         NBA_STATS --> TRANSPORT
         ESPN --> TRANSPORT
@@ -33,26 +33,26 @@ flowchart TD
     end
 
     subgraph L2["Layer 2: Causal Walk-Forward Validation (validation/)"]
-        LOADER["data_loader.py\nCanonical Games, WAT Cutoff Audit"]
-        MODELS["margin_models.py\nDecoupled-Prior Bayesian Ridge SOS\n+ Player Impact + Context/4F"]
-        EVAL["evaluator.py\nCluster Bootstrap, Calibration,\nQ-Injury Stress Test, Go/No-Go Gate"]
+        LOADER["data_loader.py<br/>Canonical Games, WAT Cutoff Audit"]
+        MODELS["margin_models.py<br/>Decoupled-Prior Bayesian Ridge SOS<br/>+ Player Impact + Context/4F"]
+        EVAL["evaluator.py<br/>Cluster Bootstrap, Calibration,<br/>Q-Injury Stress Test, Go/No-Go Gate"]
         REPORT[("reports/phase1_5_validation_report.json")]
         LOADER --> MODELS --> EVAL --> REPORT
     end
 
     subgraph L3["Layer 3: Market-Anchored Live Pricing & Shadow Ledger"]
-        COMMON["pipeline_common.py\nShared Modeling, Calibration, Injury,\nOdds & Safety-Gate Primitives"]
-        S1["Stage 1: run_audit_pipeline.py\nFull-Slate Audit (--mode totals|sides)"]
-        S2["Stage 2: stage2_deepdive.py\nDeep-Dive Selection (Max 1/Game)"]
-        WP["Phase 2: run_winner_pipeline.py\nSymmetric Home/Away Residual Pricing"]
-        LEDGER[("data/winner_shadow_ledger.jsonl\nAuto-Graded Scorecard & CLV Hooks")]
+        COMMON["pipeline_common.py<br/>Shared Modeling, Calibration, Injury,<br/>Odds & Safety-Gate Primitives"]
+        S1["Stage 1: run_audit_pipeline.py<br/>Full-Slate Audit (--mode totals|sides)"]
+        S2["Stage 2: stage2_deepdive.py<br/>Deep-Dive Selection (Max 1/Game)"]
+        WP["Phase 2: run_winner_pipeline.py<br/>Symmetric Home/Away Residual Pricing"]
+        LEDGER[("data/winner_shadow_ledger.jsonl<br/>Auto-Graded Scorecard & CLV Hooks")]
         COMMON --> S1 --> S2
         COMMON --> WP --> LEDGER
     end
 
     L1 --> L2
     L1 --> L3
-    L2 -->|"Validated Parameters & NO-GO Gate\n(Anchored Residual Design)"| WP
+    L2 -->|"Validated Parameters & NO-GO Gate<br/>(Anchored Residual Design)"| WP
 ```
 
 ### Layer Highlights

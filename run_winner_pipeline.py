@@ -2,11 +2,11 @@
 
 Workflows:
   1. Live 8:30-9:00 PM WAT Slate Run (Full Ranked Board + Top-5 BETs + Shadow Snapshot):
-       .venv/bin/python run_winner_pipeline.py
+       python run_winner_pipeline.py
   2. Pre-Tip CLV Snapshot (optional, ~15-60 min before tip):
-       .venv/bin/python run_winner_pipeline.py --capture-closing
+       python run_winner_pipeline.py --capture-closing
   3. Next-Day Auto-Grading & Cumulative Shadow Scorecard:
-       .venv/bin/python run_winner_pipeline.py --grade
+       python run_winner_pipeline.py --grade
 """
 
 from __future__ import annotations

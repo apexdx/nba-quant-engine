@@ -1,8 +1,8 @@
 """CLI runner for Phase 1 & Phase 1.5 Walk-Forward Validation of NBA Match Winner & Margin Models.
 
 Usage:
-    .venv/bin/python validate_phase1_margin.py --suite phase1_5 --include-current --wat-cutoff 20:30
-    .venv/bin/python validate_phase1_margin.py --suite phase1 --include-current --wat-cutoff 20:30
+    python validate_phase1_margin.py --suite phase1_5 --include-current --wat-cutoff 20:30
+    python validate_phase1_margin.py --suite phase1 --include-current --wat-cutoff 20:30
 """
 
 from __future__ import annotations
