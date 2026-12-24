@@ -1,0 +1,50 @@
+# Byte-compiled / Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Packaging / build artifacts
+build/
+dist/
+*.egg-info/
+*.whl
+
+# Test / lint / type-check caches
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Runtime caches & SQLite databases
+.nba_cache/
+*.sqlite
+*.sqlite3
+*.sqlite-*
+*.db
+
+# Runtime pipeline dumps
+audit_intermediate.json
+winner_board_latest.json
+
+# Local internal tooling & archives
+.agents/
+AGENTS.md
+retired.zip
+*.zip
+scratch/
+
+# Secrets / local environment
+.env
+.env.*
+
+# IDE / OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

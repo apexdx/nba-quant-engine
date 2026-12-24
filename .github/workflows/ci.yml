@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: ["main", "portfolio-clean"]
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python ${{ matrix.python-version }}
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+
+      - name: Install package and dev dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e ".[dev]"
+
+      - name: Lint with ruff
+        run: ruff check .
+
+      - name: Byte-compile modules
+        run: python -m compileall -q nba_toolkit winner_pipeline validation pipeline_common.py run_audit_pipeline.py stage2_deepdive.py run_winner_pipeline.py validate_phase1_margin.py
+
+      - name: Run offline test suite
+        run: pytest -v
